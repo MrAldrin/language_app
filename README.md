@@ -1,101 +1,66 @@
 # Language Learning App
 
-Marimo-based language learning app for targeted vocabulary and grammar practice.  
-The app is JSON-driven and deployed as a WebAssembly (WASM) static site on GitHub Pages.
+A language-practice app for vocabulary and grammar, built with Marimo and
+JavaScript AnyWidgets. JSON supplies the curriculum. The live app is a static
+WebAssembly site on GitHub Pages; no hosted application backend is required.
 
-## Quick Start
+## Quick start
 
-Run the app locally:
+Install [uv](https://docs.astral.sh/uv/), then run from the repository root:
 
 ```bash
+uv sync
 uv run apps/language_app.py
 ```
 
-Build a local static WASM export (same flow used for Pages deployment):
+Python 3.13 or newer is required. To edit the notebook interactively:
+
+```bash
+uv run marimo edit apps/language_app.py
+```
+
+To test the browser-based export:
 
 ```bash
 scripts/build.sh
+uv run -m http.server --bind 127.0.0.1 -d _site
 ```
 
-Alternative (explicit `uv` command):
+Open <http://localhost:8000>. Building updates generated files in `_site/`.
+Setup, checks, and deployment details: [development guide](docs/development.md).
 
-```bash
-uv run marimo export html-wasm apps/language_app.py --mode run --no-show-code --sandbox -o _site/index.html
-cp -r apps/public _site/
-```
+## Practice
 
-Serve the exported site:
+Choose languages, a question set, difficulty, and optional tag-based focus.
+Translation exercises support both directions; cloze practices one language.
 
-```bash
-python -m http.server -d _site
-```
+- **Sentence builder:** assemble and reorder answer chips.
+- **Word translation:** select a translation from the available chips.
+- **Cloze:** choose a token for a blank in a sentence, with a translated hint when available.
 
-Or with `uv`:
+Check your answer, reveal it, or navigate between questions. Selected chips
+can be removed by clicking them; there is no separate Clear button. Sessions
+show a summary, and lifetime statistics are stored in the browser.
 
-```bash
-uv run -m http.server -d _site
-```
+## Project layout
 
-## Deploy (GitHub Pages + WASM)
+- `apps/language_app.py`: application and embedded widget code.
+- `apps/public/`: bilingual and monolingual curriculum JSON, plus `styles.css`.
+- `scripts/`: local export, audit, and data maintenance tools.
+- `docs/`: current guidance; `docs/background/` is for supporting evidence.
+- `plans/`: proposals and progress; existing audit records remain in `plans/reports/`.
 
-- Production deploy workflow: `.github/workflows/deploy-main.yml`
-- Dev deploy workflow: `.github/workflows/deploy-dev.yml`
-- Both workflows export `apps/language_app.py` with `marimo export html-wasm` and publish `_site/`
+## Documentation
 
-## How The App Works
+- [Architecture](ARCHITECTURE.md)
+- [Development, validation, and deployment](docs/development.md)
+- [Shared question rules](docs/question_generation_common_rules.md)
+- Question types: [sentence builder](docs/sentence_builder_rules.md),
+  [word translation](docs/single_word_translation_rules.md),
+  [cloze](docs/cloze_word_rules.md)
+- [Sentence-builder review checklist](docs/review_rules/sentence_builder_review.md)
+- [Backlog](plans/backlog.md)
+- [Agent instructions](AGENTS.md)
 
-- You choose a language pair (or language for cloze), question set, difficulty, and direction where applicable.
-- Session questions are filtered from JSON curriculum, transformed into a canonical in-memory format, then shuffled into a practice set.
-- During each question, you can `Check`, `Clear`, and `Reveal answer`, and the session tracks attempts/correctness with a summary at the end.
-
-## What The App Currently Supports
-
-- Source/target language selection from available dataset folders.
-- Question set selection (`sentence_builder`, `word_translation`, `cloze`).
-- Difficulty filters with mapped bands: `1-3` (easy), `4-7` (medium), `8-10` (hard).
-- Direction control (`Both`, `L1 -> L2`, `L2 -> L1`) for non-cloze sets.
-- Tag-based focus filtering when canonical tags (for example `family:*`) are present.
-- In-question flow: `Check`, `Clear`, `Reveal answer`, plus `Previous`/`Next` navigation.
-- Session summary with attempts, correct/incorrect totals, and accuracy.
-
-## Question Types And Interaction Model
-
-- `sentence_builder_multiple_choice`: build a full answer from a token pool; selected tokens can be reordered.
-- `word_translation`: choose a single-token translation from options.
-- `cloze_word_choice`: fill one blank from options; direction control is not applicable.
-
-## Curriculum Data
-
-Curriculum JSON lives under `apps/public/`:
-
-- Pair-based datasets: `apps/public/<lang1>_<lang2>/`
-- Language-based cloze datasets: `apps/public/<lang>/`
-
-Common question shape:
-
-- Top-level: `id`, `question_type`, `difficulty`, `tags`, `content`, `translations`
-- Per-language translation payload: `text`, optional `accepted`, optional `distractors`
-- Cloze rows: `content.practice_language` + `translations[practice_language].hidden_word_index`
-
-Legacy fields from older schema versions are migrated by `scripts/migrate_schema.py`.
-
-## Project Layout
-
-Core project files:
-
-- App runtime: `apps/language_app.py`
-- Curriculum content: `apps/public/**`
-- Local export helper: `scripts/build.sh`
-
-Reference/background files:
-
-- Architecture notes: `ARCHITECTURE.md`
-- Content generation docs: `docs/**`
-- Template-origin readmes: `origin_repo_readmes/**`
-
-## Architecture (Short)
-
-The app separates content storage from runtime logic: JSON files are adapted into a canonical in-memory shape, then rendered by a question UI layer.  
-This keeps question authoring flexible while keeping interaction logic consistent across question types.
-
-See `ARCHITECTURE.md` for details.
+Current rules take precedence over historical plans. A clean automated audit
+is not a substitute for linguistic review.

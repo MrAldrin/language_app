@@ -1,5 +1,8 @@
 # Sentence Builder Cleanup Follow-up
 
+Detailed content follow-ups linked from the [central backlog](backlog.md).
+This file is not a second project-wide priority list.
+
 ## Verified baseline
 
 The stored audit and accepted inventory match a fresh run on the current data:

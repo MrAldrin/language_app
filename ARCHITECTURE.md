@@ -60,8 +60,9 @@ Do not rewrite data merely to force one answer when several are legitimate.
 - `docs/`: current authoring rules and reference guidance.
 - `plans/`: proposals, historical progress, and unfinished work; plans do not
   prove a feature or check exists.
-- [Cleanup follow-up](plans/sentence_builder_cleanup_backlog.md): remaining
-  content review and audit limitations.
+- [Backlog](plans/backlog.md): central index of unfinished and proposed work.
+- [Cleanup follow-up](plans/sentence_builder_cleanup_backlog.md): detailed
+  content review tasks and audit limitations.
 
 If implementation differs from these boundaries, flag it before changing the
 architecture or documenting proposed behavior as implemented.
