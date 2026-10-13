@@ -62,7 +62,7 @@ Use this as the live tracker while we execute `plans/sentence_builder_dataset_au
   - Bulk cleanup completed for all 6 files.
 
 - [x] 12. Manual language-quality pass
-  - Accepted-first review: all non-empty `accepted` entries are reason-labeled (`word_order` / `text_subset` / `unknown`).
+  - Historical accepted-first review recorded reasons in the manual log, not dataset metadata. One log row has since been reconciled; meaning-preservation follow-up remains.
   - Review naturalness and direct translation quality.
   - Confirm distractors test language knowledge (not only word shuffling).
   - STRICT CHECK: Confirm no `accepted` items use words from the `distractors` pool.
@@ -75,15 +75,16 @@ Use this as the live tracker while we execute `plans/sentence_builder_dataset_au
   - Reduce false positives while still catching true synonym/lexical swaps.
   - Re-enable only after validation on a representative sample.
 
-- [x] 15. Docs alignment pass
+- [x] 15. Historical docs alignment pass
   - Update `docs/sentence_builder_rules.md` to match accepted-reason policy (word_order/text_subset) and accepted complexity tracking.
   - Update `docs/question_generation_common_rules.md` only if shared wording needs alignment.
   - Confirm no policy conflict between `docs/` and `plans/`.
 
 ## Live Progress Log
 
-- Status: `Complete (Core Cleanup)`
-- Current step: `14`
+- Status: `Historical core cleanup completed; semantic follow-up and step 14 remain`
+- Current follow-up: [cleanup backlog](sentence_builder_cleanup_backlog.md)
+- Audit scope: zero findings means only implemented checks passed; it does not certify linguistic quality or all authoring rules.
 - Notes:
   - Step 1 complete: detected 6 sentence-builder files.
   - Step 1 complete: each file currently has 50 questions (300 total).
@@ -109,6 +110,6 @@ Use this as the live tracker while we execute `plans/sentence_builder_dataset_au
   - Step 11 complete: resolved all contraction and tense/aspect warnings across all files.
   - Step 11 NEW: Bulk removed 360 invalid `accepted` items that used distractors to align with new strict policy.
   - Step 12 complete: manual review and distractor quality pass completed for all 6 files (300 questions).
-  - All near-synonym distractors replaced to prevent valid-but-unaccepted answers.
+  - Historical review recorded near-synonym replacements; this does not prove all possible valid alternatives were identified.
   - Step 13 complete: Final global audit shows 0 errors, 0 warnings.
-  - Step 15 complete: aligned docs and plans with the new strict token-pool policy and reason labeling.
+  - Step 15 was recorded complete historically. Later reconciliation found stale guidance and a review-log mismatch; current rules now require meaning preservation.

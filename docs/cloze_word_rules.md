@@ -28,7 +28,8 @@ The `translations.<lang>` object matching the `practice_language` must contain:
 
 - `text`: full sentence in the practice language
 - `hidden_word_index`: zero-based index of the hidden token in the practice-language sentence
-- `accepted`: is not used and is always empty
+- `accepted`: alternative replacement tokens preserving the sentence and translated hint; empty when none exist
+- `distractors`: extra options; never mark a legitimate context-compatible answer wrong
 
 Other languages in `translations` only require:
 - `text` to show the translated sentence.
@@ -38,7 +39,8 @@ Other languages in `translations` only require:
 When generating this type of question, follow these steps:
   1. Create a sentence targeting the wanted topic or learning issue
   2. Identify the word to be removed with the "hidden_word_index". This word should be the  focuse of the task.
-  3. Create distractors in "distractors" that are not valid as alternatives in the given sentense
+  3. Record valid, meaning-preserving replacement tokens in `accepted`.
+  4. Create wrong-but-plausible distractors. Rewrite ambiguity if it weakens the learning goal.
   
 
 ## Type-Specific Authoring Rules
@@ -65,16 +67,16 @@ When generating this type of question, follow these steps:
   },
   "translations": {
     "nl": {
-      "text": "Ik zie een hond in het park.",
+      "text": "De honden zijn in het park.",
       "hidden_word_index": 2,
       "accepted": [],
-      "distractors": ["de", "het", "die", "dat"]
+      "distractors": ["is", "ben", "bent", "was"]
     },
     "no": {
-      "text": "Jeg ser en hund i parken."
+      "text": "Hundene er i parken."
     },
     "en": {
-      "text": "I see a dog in the park."
+      "text": "The dogs are in the park."
     }
   }
 }
@@ -97,7 +99,7 @@ When generating this type of question, follow these steps:
       "text": "Kannst du mir bitte helfen? Ich verstehe das nicht.",
       "hidden_word_index": 2,
       "accepted": [],
-      "distractors": ["mich", "dir", "dich", "uns"]
+      "distractors": ["mich", "dich", "du", "ich"]
     },
     "en": {
       "text": "Can you please help me? I don't understand this."

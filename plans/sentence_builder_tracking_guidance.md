@@ -43,5 +43,7 @@ Generate and maintain:
 
 ## Notes
 
-- `accepted` reason labels (`word_order` / `text_subset`) should be logged during manual review.
-- `unknown` should be treated as mandatory follow-up.
+- Manual reason labels (`word_order` / `text_subset`) live in the review log; current datasets store accepted strings, not reason metadata.
+- `accepted_by_reason` reports explicit metadata and currently counts all items as `unknown`. This alone does not mean manual review never happened.
+- `accepted_by_reason_estimated` classifies token structure only. Neither estimate proves meaning preservation.
+- Cross-check inventory entries against the manual log and review unlogged or changed alternatives.

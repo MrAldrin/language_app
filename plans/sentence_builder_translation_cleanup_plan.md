@@ -1,5 +1,7 @@
 # Sentence Builder Translation Cleanup Plan
 
+Status: historical proposal, superseded by [current sentence-builder rules](../docs/sentence_builder_rules.md). The old pool-based accepted policy and examples below describe the pre-cleanup state, not current authoring instructions. Retained as background; do not execute this plan as written.
+
 ## Goal
 
 For sentence builder questions, each language should have:
@@ -25,7 +27,7 @@ So the rules should stay as language-agnostic as possible, with only a few langu
 
 ## Main Problems In The Current File
 
-In [sentence_builder.json](/home/hsa/projects/language_app_workspace_2/apps/public/en_no/sentence_builder.json), `accepted` is currently doing too many jobs.
+In the pre-cleanup [sentence_builder.json](../apps/public/en_no/sentence_builder.json), `accepted` was doing too many jobs.
 
 Good use:
 
@@ -122,7 +124,7 @@ If yes:
 
 ## What To Update
 
-review [sentence_builder.json](/home/hsa/projects/language_app_workspace_2/apps/public/en_no/sentence_builder.json) using the bidirectional check above
+Historical proposed review target: [sentence_builder.json](../apps/public/en_no/sentence_builder.json). Use the current rules for any new review.
 
 ## Review Checklist
 

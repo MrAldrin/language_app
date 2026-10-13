@@ -15,16 +15,18 @@ Each question object must include:
 
 Common translation payload fields:
 
-Each `translations.<lang>` object must contain:
+Each answer-bearing `translations.<lang>` object must contain:
 - `text`: canonical text in that language
-- `accepted`: alternative correct translations that are never used as questions
-- `distractors`: 3-6 in clearly wrong-but-plausible distractors
+- `accepted`: alternative correct answers; use an empty list when none exist
+- `distractors`: 3–6 extra answer options
+
+Cloze hint-only translations require only `text`. See the type-specific specs.
 
 Type-specific payload fields:
 
-- `hint`: used by `word_translation`
-- `content`: used by `cloze_word_choice`
-- `hidden_word_index`: used by `cloze_word_choice`
+- `hint`: optional field inside a word-translation language payload
+- `content`: top-level interaction metadata for sentence builder and cloze
+- `hidden_word_index`: inside the cloze practice-language payload
 
 
 ## General authoring Rules
@@ -37,8 +39,11 @@ Type-specific payload fields:
 
 ## Definitions:
 - Token set: All the possible words the user can choose from.
-  - sentence building and word translation: all the words of "text" and "distractors"
-  - cloze: the word in the sentence with the index listed + "distractors"
+  - sentence builder: canonical `text` words plus extra options
+  - word translation: canonical answer plus accepted alternatives and extra options
+  - cloze: hidden token plus accepted alternatives and extra options
+
+The current loader also adds `accepted` tokens to the pool. Sentence-builder authoring must not rely on that: accepted sentences use only canonical `text` tokens.
 
 
 ## Detailed description of the fields
@@ -46,28 +51,30 @@ This part explains the intent of the fields and the rules they have to follow
 
 
 ### distractors:
-Distractors are:
-  - extra tokens so to make the learner chose the correct answer among other alternatives. 
-  - Should be 3-6 in total
-  - Should contain alternatives that tests the users knowledge of the words in the "tags". 
-  - Should always contain clearly wrong-but-plausible distractors
-  - Avoid clues from punctuation or capitalization in the available token set.
+Distractors are wrong-but-plausible options that test the tagged learning goal.
+- Use 3–6 entries in the stored `distractors` list.
+- Avoid clues from punctuation or capitalization.
+- A valid answer must never be offered and then marked wrong.
+
+For word translation and cloze, the existing `distractors` field can also contain an option listed in `accepted`. Such an option is an accepted answer, not a true distractor; the loader also adds accepted answers to the pool. This compatibility convention does not apply to sentence builder.
 
 Distractors should NEVER contain:
 
 - misspellings 
-- synonyms
-- contractions
+- unaccepted synonyms or other valid answers
+- contraction variants used as traps
 - orthographic trap options
 
 
 ### accepted:
 
-Valid translations of the "text" field in the other language that can be created from the token set.
+Accept legitimate alternatives only when they preserve the prompt's meaning and satisfy its hints or context. Rewrite ambiguity when it weakens the intended learning goal.
 
-This should only be due to:
-- valid alternate word order
-- a subset of the words from "text" could also be a valid translation
+- Sentence builder: allow `word_order` or `text_subset` alternatives made only from canonical `text` tokens. A subset must preserve the full source meaning; omitting words is not automatically valid.
+- Word translation: allow equivalent forms that match the requested meaning, number, case, and register.
+- Cloze: allow replacement tokens that fit both the sentence and any meaning supplied by the translated hint.
+
+Token validity and grammaticality alone do not prove semantic equivalence. Do not silently remove valid alternatives to force a single answer.
 
 
 ## Canonical Tag System

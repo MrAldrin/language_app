@@ -1,5 +1,7 @@
 # Sentence Builder Dataset Audit Plan
 
+Status: historical core audit/cleanup implemented. Remaining semantic checks and heuristic reassessment are tracked in the [cleanup backlog](sentence_builder_cleanup_backlog.md). The rules below describe intended coverage, not a guarantee of implemented checks.
+
 ## Why This Plan
 
 We now have updated rules in:
@@ -151,7 +153,7 @@ Order of operations:
 For all 6 sentence-builder files:
 
 - no schema/content hard errors
-- every `accepted` is token-pool-valid
+- every `accepted` is token-pool-valid and preserves the full source meaning
 - no accidental synonym/contraction/tense alternatives left in `accepted` unless explicitly intentional
 - distractors do not routinely create alternate full translations we do not want
 - audit report is clean enough to be used as a release gate
@@ -165,4 +167,4 @@ For any new or modified `sentence_builder.json`:
 3. review warnings with the sentence-builder checklist
 4. commit only when the report is clean/acceptable
 
-This gives us consistent quality now and a reusable process for future dataset expansion.
+The current script checks sentence-builder structure and selected token/policy conditions. It does not enforce the 3–6 distractor limit, prove semantic equivalence, or detect every valid alternate answer. Lexical-swap warnings remain disabled. A clean report must be paired with linguistic review.

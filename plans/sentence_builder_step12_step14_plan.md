@@ -1,5 +1,7 @@
 # Sentence Builder Step 12 + Step 14 Plan
 
+Status: historical step 12 pass recorded complete; semantic follow-up remains. Step 14 is unimplemented and needs reassessment before starting. Current policy is in [shared rules](../docs/question_generation_common_rules.md) and [sentence-builder rules](../docs/sentence_builder_rules.md).
+
 This plan extends `plans/sentence_builder_execution_checklist.md` with a practical workflow for:
 
 - Step 12: manual language-quality review
@@ -16,13 +18,13 @@ Before executing Step 12 and Step 14, use this contract:
 2. `distractors` policy
 - Distractors should make the task a real language decision task, not only token reordering.
 - Distractors should increase difficulty without tricking users.
-- NEVER include: misspellings, synonyms, contractions, or orthographic trap options.
+- Do not use misspellings, synonyms, contraction variants, or orthographic traps as wrong-answer options.
 - Prefer plausible alternatives that test grammar and meaning.
 - Where appropriate, prefer distractors from the same semantic class as target words, so learners must identify correct meaning (not just grammar shape).
 
 3. `accepted` policy (only two allowed reasons)
 - Primary reason: `word_order` (alternative valid sentence from the same tokens as the canonical `text`).
-- Secondary reason: `text_subset` (a valid translation formed by a subset of the words from the canonical `text`).
+- Secondary reason: `text_subset` (a translation formed by a subset of canonical `text` words that still preserves the full source meaning).
 - STRICT RULE: `accepted` items MUST NOT use tokens from the `distractors` pool. If a distractor enables an alternate translation, replace the distractor instead of adding to `accepted`.
 - If an accepted variant does not fit one of these reasons, remove it.
 
@@ -95,7 +97,7 @@ For each language side (`translations.<lang>`):
 - Is register level appropriate for the target learner level?
 
 2. `accepted` validity
-- Is each accepted item explicitly `word_order` or `text_subset`?
+- Is each accepted item labeled `word_order` or `text_subset` in the manual log, and does it preserve the full source meaning?
 - Is each accepted item constructible ONLY from the `text` tokens?
 - If not, either remove accepted item or repair token pool by replacing the distractor.
 

@@ -12,17 +12,18 @@ Question object must contain:
 
 Each question could contain:
 
-- `hint`: to help if there are more than one answer due to language differences. (Like you meaning plural and sinuglar in english) 
+- `translations.<lang>.hint`: optional context for number, gender, register, or case.
 
 ## Generating logic:
 When generating this type of question, follow these steps:
   1. Create a translation pair in the "text" fields
-  2. Create distractors in "distractors" that are no valid translations.
+  2. Record meaning-preserving alternatives in `accepted`.
+  3. Create wrong-but-plausible distractors. Rewrite the prompt or add a hint if ambiguity weakens the learning goal.
   
 
 ## Type-Specific Authoring Rules
 
-- Never use "accepted" for this question type
+- Use `accepted` for legitimate alternatives that preserve the prompt and its hints. Use `[]` when none exist.
 - Treat the two `text` fields as the main translation pair. Each `text` should be the most direct, standard form we want the learner to choose.
 - Word translation is bidirectional. Each side should be reviewed against the other side.
 - Use `hint` only if needed to make it clear for the learner what we want from them. Like clarify ambiguity such as gender, number, formality, or case when the displayed form alone is not specific enough.
@@ -40,8 +41,8 @@ When generating this type of question, follow these steps:
   "translations": {
     "nl": {
       "text": "jij",
-      "accepted": [],
-      "distractors": ["je", "jou", "ik", "hij", "u", "jullie"]
+      "accepted": ["je"],
+      "distractors": ["je", "jou", "ik", "hij", "zij", "jullie"]
     },
     "no": {
       "text": "du",
