@@ -59,7 +59,7 @@ show a summary, and lifetime statistics are stored in the browser.
   [word translation](docs/single_word_translation_rules.md),
   [cloze](docs/cloze_word_rules.md)
 - [Sentence-builder review checklist](docs/review_rules/sentence_builder_review.md)
-- [Backlog](plans/backlog.md)
+- [Work queue](plans/backlog.md) and [Beads operations](docs/beads.md)
 - [Agent instructions](AGENTS.md)
 
 Current rules take precedence over historical plans. A clean automated audit

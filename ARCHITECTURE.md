@@ -60,7 +60,8 @@ Do not rewrite data merely to force one answer when several are legitimate.
 - `docs/`: current authoring rules and reference guidance.
 - `plans/`: proposals, historical progress, and unfinished work; plans do not
   prove a feature or check exists.
-- [Backlog](plans/backlog.md): central index of unfinished and proposed work.
+- Beads: task status and ownership; [queue entry point](plans/backlog.md) and
+  [operating guide](docs/beads.md). Markdown plans are supporting detail.
 - [Cleanup follow-up](plans/sentence_builder_cleanup_backlog.md): detailed
   content review tasks and audit limitations.
 
