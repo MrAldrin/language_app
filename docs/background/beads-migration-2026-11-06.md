@@ -1,7 +1,7 @@
 # Beads migration evidence: 6 November 2026
 
-Status: isolated candidate prepared; canonical activation and combined checks
-remain Lead-owned and pending. Coordination: `aw-3kd.2` in agent-workflows.
+Status: reviewed migration integrated; canonical activation and combined checks
+passed. Beads is the live queue. Coordination: `aw-3kd.2` in agent-workflows.
 This file is evidence, not another task queue.
 
 ## Ownership and source
@@ -24,8 +24,9 @@ Primary source revision: change `yumroyumonylruwskzuvmppwmtmylzqm`, commit
 | Original `AGENTS.md` | `7f0f612316444109551d04f0634314db3f21ebc5b3df9131c389c8693732bdf6` |
 
 No `.memory/`, prior Beads store or existing named native backup was found.
-Primary was clean before preparation and after import. Its store and root gate
-remain absent. Source must be rechecked before integration.
+Primary was clean before preparation and after import, with no store or root
+gate at those checks. Lead rechecked the frozen source before integration and
+then installed the complete canonical store as recorded below.
 
 ## Source coverage and deduplication
 
@@ -114,7 +115,7 @@ archive/state), `backup.lock`, and `last-touched`. Root `.beads.gate.lock` is
 runtime-only. No lock should be removed to bypass access coordination.
 The whole `.beads` directory is required for relocation, not just tracked files.
 
-## Review and activation gate
+## Review and completed activation
 
 Read-only mapping scout `9669797a-bd68-484a-bed6-88250a21903f` uses fresh
 context; fleet metadata verified effective `openai/gpt-6-luna`, reasoning
@@ -153,10 +154,35 @@ added-line whitespace. No broad application checks were run for this local
 store/documentation change. All three bounded children completed; none remains
 a writer. No child editing workspace was created or removed.
 
-Lead must stop writers, recheck primary source, integrate the reviewed setup,
-preserve the entire ignored native store, verify the canonical path and all
-records/history/sets, sync native backup and run a new disposable restore.
-Do not remove the execution workspace or close `aw-3kd.2` before combined
-checks and artifact preservation pass. Preparation is not canonical activation.
+Lead integrated reviewed change `ytuupvmwosltmssstxzpuxovwptxmztl` /
+`4b43eba5d2ba95105abac34271e4e329678535d5` into primary, leaving clean empty
+`qsowynwq` / `9d557b7b` before this factual closeout. Writers were stopped for
+the handoff. The entire prepared store was copied; all 22 store-file checksums
+and the root gate checksum matched. Canonical directory permissions are `700`.
+The sole authoritative store is now `/home/hsa/projects/language_app/.beads`;
+explicit canonical `where` confirmed the embedded `la` database there.
+
+Lead verified all ten complete canonical exports equal preparation and a new
+independent native restore at `/tmp/beads-la-canonical-restore.HFdbz9/.beads`.
+Full `la-9im` history also matches exactly. Ready remains empty; all ten records
+remain deferred, P2 and unclaimed, with no edges or comments. Native backup
+synced at 14:51:37 UTC to
+`/home/hsa/.local/share/beads-backups/language_app`. Task remotes remain absent;
+automatic backup and auto-push remain false. Bookmarks were identical before
+and after activation; no publication occurred. Primary was clean after checks.
+
+Combined evidence and comparison outputs are retained at
+`/tmp/beads-la-activation.V5ATQ1/`, including `verification.json`. Conductor read
+that report and independently confirmed canonical `where`, empty ready output
+and clean primary `qsowynwq` before this factual-only closeout. Only this evidence
+file was authorized for the primary closeout write.
+
+Original execution workspace/store remains frozen as a non-authoritative
+preparation copy, retained for the interactive cwd. Both disposable restore
+stores, local comparison evidence, native backup and full relocation manifest
+`/tmp/la-beads-migration-evidence/store-file-manifest.json` remain retained.
+No workspace, store, lock or index was removed or altered for cleanup. Lead owns
+entry-workspace lifecycle; all bounded children completed. Combined checks and
+artifact preservation passed, permitting the Conductor to close `aw-3kd.2`.
 
 See [the operating guide](../beads.md).
